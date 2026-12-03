@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoPeak — магазин мототехники</title>
+    <meta name="description" content="MotoPeak — магазин мототехники. Более 50 моделей мотоциклов, скутеров и мопедов. Доставка по России, гарантия, trade-in.">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
+    <link rel="shortcut icon" href="img/favicon/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/utils.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/currency.js" defer></script>
+    <script src="js/home.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="Логотип MotoPeak" class="logo-img">
+                <span>MotoPeak</span>
+            </a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div id="auth-block" class="auth-block"></div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Мототехника для города и трассы</h1>
+                <p>Более 50 моделей в наличии. Поможем подобрать первую технику и оформим документы.</p>
+                <a href="catalog.html" class="btn btn-large">Смотреть каталог</a>
+            </div>
+        </section>
+
+        <section class="advantages">
+            <h2>Почему MotoPeak</h2>
+            <div class="advantages-grid">
+                <article class="advantage">
+                    <span class="advantage-icon">🛡️</span>
+                    <h3>Официальная гарантия</h3>
+                    <p>Все модели с гарантией от производителя до 2 лет.</p>
+                </article>
+                <article class="advantage">
+                    <span class="advantage-icon">🚚</span>
+                    <h3>Доставка по России</h3>
+                    <p>Отправим в любой регион, срок — от 2 дней.</p>
+                </article>
+                <article class="advantage">
+                    <span class="advantage-icon">🧭</span>
+                    <h3>Помощь в подборе</h3>
+                    <p>Подскажем модель под ваш опыт и бюджет.</p>
+                </article>
+                <article class="advantage">
+                    <span class="advantage-icon">🔄</span>
+                    <h3>Trade-in</h3>
+                    <p>Обменяем вашу технику на новую с доплатой.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="categories">
+            <h2>Категории техники</h2>
+            <div class="categories-grid">
+                <a href="catalog.html" class="category-card">Мопеды и скутеры</a>
+                <a href="catalog.html" class="category-card">Мотоциклы 125 см³</a>
+                <a href="catalog.html" class="category-card">Спортбайки</a>
+                <a href="catalog.html" class="category-card">Круизеры</a>
+            </div>
+        </section>
+
+        <section class="featured">
+            <h2>Популярные модели</h2>
+            <div class="currency-bar">
+                <label for="currency-select">Валюта цен:</label>
+                <select id="currency-select" name="currency">
+                    <option value="RUB">₽ Рубль</option>
+                    <option value="USD">$ Доллар США</option>
+                    <option value="EUR">€ Евро</option>
+                    <option value="CNY">¥ Юань</option>
+                </select>
+                <span class="currency-status" id="currency-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="flash" id="home-flash" hidden></p>
+            <div class="product-grid"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <p class="footer-title"><img src="img/logo.png" alt="" class="footer-logo-img"> MotoPeak</p>
+                <p>Мототехника для города и трассы. Помогаем выбрать и оформить.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-title">Навигация</p>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-title">Контакты</p>
+                <p>Москва, ул. Мотостроителей, 12</p>
+                <p>+7 (999) 123-45-67</p>
+                <p>info@motopeak.ru</p>
+            </div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 MotoPeak. Все права защищены.</p>
+    </footer>
+</body>
+</html>

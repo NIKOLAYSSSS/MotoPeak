@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — MotoPeak</title>
+    <meta name="description" content="Каталог мототехники MotoPeak: 15 моделей мотоциклов, скутеров и мопедов с фильтром по категории прав и объёму двигателя.">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
+    <link rel="shortcut icon" href="img/favicon/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/utils.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/currency.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="Логотип MotoPeak" class="logo-img">
+                <span>MotoPeak</span>
+            </a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html" class="active">Каталог</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div id="auth-block" class="auth-block"></div>
+    </header>
+
+    <main>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a> <span>/</span> Каталог
+        </nav>
+
+        <h1>Каталог мототехники</h1>
+        <p class="subtitle" id="catalog-subtitle">Загрузка каталога…</p>
+
+        <form class="filters" id="filter-form" novalidate>
+            <div class="filter-group">
+                <label for="category-filter">Категория прав:</label>
+                <select id="category-filter" name="category">
+                    <option value="all">Все категории</option>
+                    <option value="M">M (Мопеды)</option>
+                    <option value="A1">A1 (125 см³)</option>
+                    <option value="A">A (Мотоциклы)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="volume-filter">Объем двигателя:</label>
+                <select id="volume-filter" name="volume">
+                    <option value="all">Любой</option>
+                    <option value="125">До 125 см³</option>
+                    <option value="400">125–400 см³</option>
+                    <option value="750">400–750 см³</option>
+                    <option value="max">Свыше 750 см³</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="price-min">Цена от, ₽:</label>
+                <input type="number" id="price-min" name="price-min" min="0" step="1000" placeholder="0" aria-describedby="price-min-error">
+                <span class="field-error" id="price-min-error"></span>
+            </div>
+            <div class="filter-group">
+                <label for="price-max">Цена до, ₽:</label>
+                <input type="number" id="price-max" name="price-max" min="0" step="1000" placeholder="1500000" aria-describedby="price-max-error">
+                <span class="field-error" id="price-max-error"></span>
+            </div>
+            <div class="filter-group">
+                <label for="sort-filter">Сортировка:</label>
+                <select id="sort-filter" name="sort">
+                    <option value="default">По умолчанию</option>
+                    <option value="price-asc">По возрастанию цены</option>
+                    <option value="price-desc">По убыванию цены</option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button type="submit" class="btn">Подобрать</button>
+                <button type="reset" class="btn btn-secondary">Сбросить</button>
+            </div>
+        </form>
+
+        <h2>Все модели</h2>
+        <div class="currency-bar">
+            <label for="currency-select">Валюта цен:</label>
+            <select id="currency-select" name="currency">
+                <option value="RUB">₽ Рубль</option>
+                <option value="USD">$ Доллар США</option>
+                <option value="EUR">€ Евро</option>
+                <option value="CNY">¥ Юань</option>
+            </select>
+            <span class="currency-status" id="currency-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="flash" id="catalog-flash" hidden></p>
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        <p class="empty-message" id="empty-message" hidden>По заданным условиям моделей не найдено. Измените параметры подбора.</p>
+        <div class="product-grid"></div>
+
+        <section class="catalog-cta">
+            <h2>Не нашли нужную модель?</h2>
+            <p>Свяжитесь с нами — подберём под ваш запрос.</p>
+            <a href="contacts.html" class="btn">Написать нам</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <p class="footer-title"><img src="img/logo.png" alt="" class="footer-logo-img"> MotoPeak</p>
+                <p>Мототехника для города и трассы. Помогаем выбрать и оформить.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-title">Навигация</p>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-title">Контакты</p>
+                <p>Москва, ул. Мотостроителей, 12</p>
+                <p>+7 (999) 123-45-67</p>
+                <p>info@motopeak.ru</p>
+            </div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 MotoPeak. Все права защищены.</p>
+    </footer>
+</body>
+</html>
