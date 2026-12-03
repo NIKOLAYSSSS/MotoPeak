@@ -12,7 +12,7 @@
 | ПР 3 | Сервер и база данных, регистрация и вход, корзина и заказы пользователя | Python, FastAPI, SQLite | выполнена |
 | ПР 4 | Контейнер Docker, размещение на Amvera, HTTPS | Docker, Amvera Cloud | выполнена |
 
-**Адрес приложения:** 
+**Адрес приложения:** [MotoPeak](https://motopeak-nikolayssss.msk1.amvera.tech/)
 
 **Тестовая учётная запись** для проверки: `demo@motopeak.ru` / `demo-2026`.
 
